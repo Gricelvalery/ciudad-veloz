@@ -34,11 +34,11 @@ function startBgMusic() {
   } catch(e) {}
 }
 
-// ===================== JUEGO =====================
+//vista
 var W = 800, H = 450;
 var juego = new Phaser.Game(W, H, Phaser.CANVAS, 'bloque_juego');
 
-// ========================= INICIO =========================
+//inicio
 var estadoInicio = {
   preload: function() {
     juego.load.image('ciudad', 'IMG/ciudad.png');
@@ -86,7 +86,7 @@ var estadoInicio = {
   }
 };
 
-// ========================= NIVEL BASE =========================
+//lvl1
 function crearNivel(nivel, tiempoSeg, posicionesMonedas) {
   return {
     preload: function() {
@@ -99,7 +99,7 @@ function crearNivel(nivel, tiempoSeg, posicionesMonedas) {
 
       this.fondo = juego.add.tileSprite(0,0,W,H,'ciudad');
 
-      // Monedas
+      //monedas
       this.monedas = juego.add.group();
       this.monedas.enableBody = true;
 
@@ -122,7 +122,7 @@ function crearNivel(nivel, tiempoSeg, posicionesMonedas) {
         m.body.allowGravity = false;
       }
 
-      // Personaje
+      //personaje
       this.persona = juego.add.sprite(80, H - 10, 'personaje');
       this.persona.scale.setTo(0.13);
       this.persona.anchor.setTo(0.5, 1);
@@ -135,7 +135,7 @@ function crearNivel(nivel, tiempoSeg, posicionesMonedas) {
       this.persona.body.collideWorldBounds = true;
       this.persona.body.allowGravity = false;
 
-      // Teclas
+      //teclas
       this.cursors = juego.input.keyboard.createCursorKeys();
 
       // HUD
@@ -193,11 +193,11 @@ function crearNivel(nivel, tiempoSeg, posicionesMonedas) {
   };
 }
 
-// Posiciones monedas nivel 1 (cerca de la pista, alineadas)
+//monedas lvl1
 var posN1 = [];
 for (var i = 0; i < 10; i++) posN1.push({ x: 80 + i*74, y: H - 55 });
 
-// Posiciones monedas nivel 2 (distribuidas cerca del suelo)
+//monedas lvl2
 var posN2 = [
   {x:80,  y:H-55},  {x:160, y:H-110}, {x:260, y:H-55},
   {x:360, y:H-130}, {x:460, y:H-55},  {x:560, y:H-95},
@@ -205,7 +205,7 @@ var posN2 = [
   {x:420, y:H-180}
 ];
 
-// ========================= GAME OVER =========================
+//findeljuego - perder
 var estadoGameOver = {
   init: function(data) { this.data = data || {ganaste:false, nivel:1}; },
   preload: function() { juego.load.image('ciudad','IMG/ciudad.png'); },
@@ -237,7 +237,7 @@ var estadoGameOver = {
   update: function() { this.fondo.tilePosition.x -= 0.3; }
 };
 
-// ========================= REGISTRAR ESTADOS =========================
+//estados
 juego.state.add('inicio',   estadoInicio);
 juego.state.add('nivel1',   crearNivel(1, 10, posN1));
 juego.state.add('nivel2',   crearNivel(2, 20, posN2));
